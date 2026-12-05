@@ -1,0 +1,69 @@
+{
+  "fit_observations": 1048,
+  "validation_observations": 80,
+  "validation_sample_rate": 48000,
+  "best_epoch": 69,
+  "initial_loss": 2.3087568283081055,
+  "validation_loss": 0.2656799554824829,
+  "complete_simulated_sweeps": 1228,
+  "omitted_held_anchor_observations": 160,
+  "score": {
+    "events": 56,
+    "cuts": 38,
+    "down": 24,
+    "up": 14,
+    "inferred_pad_count_histogram": {
+      "2": 16,
+      "3": 18,
+      "4": 4
+    }
+  },
+  "untrained_proposals": {
+    "complete_and_ordered": 36,
+    "count": 38,
+    "two_loaded_pads_on_all_target_wires": 20,
+    "no_fret_support_in_attack": 36,
+    "median_attack_energy_db_down": -41.8174325948511,
+    "median_attack_energy_db_up": -33.40923714566092,
+    "median_energy_decay_db_when_complete": -0.943028894170219,
+    "median_quietest_wire_attack_db_when_complete": -43.531360433590834,
+    "decays_at_least_6_db_with_no_fret": 14,
+    "down_decays_at_least_6_db_with_no_fret": 9,
+    "up_decays_at_least_6_db_with_no_fret": 5,
+    "convergence_failures": 0,
+    "simulator_rate": 48000,
+    "simulator_modes": 48
+  },
+  "learned_actions": {
+    "complete_and_ordered": 38,
+    "count": 38,
+    "two_loaded_pads_on_all_target_wires": 38,
+    "no_fret_support_in_attack": 36,
+    "median_attack_energy_db_down": -33.73886930754558,
+    "median_attack_energy_db_up": -33.75046632486068,
+    "median_energy_decay_db_when_complete": -15.525628140551053,
+    "median_quietest_wire_attack_db_when_complete": -42.55051743743164,
+    "decays_at_least_6_db_with_no_fret": 36,
+    "down_decays_at_least_6_db_with_no_fret": 22,
+    "up_decays_at_least_6_db_with_no_fret": 14,
+    "convergence_failures": 0,
+    "simulator_rate": 48000,
+    "simulator_modes": 48
+  },
+  "same_pick_actions_without_left_pads": {
+    "complete_and_ordered": 38,
+    "count": 38,
+    "two_loaded_pads_on_all_target_wires": 0,
+    "no_fret_support_in_attack": 27,
+    "median_attack_energy_db_down": -31.71903369243696,
+    "median_attack_energy_db_up": -31.84809055574179,
+    "median_energy_decay_db_when_complete": 0.3891488060924502,
+    "median_quietest_wire_attack_db_when_complete": -42.06727989390827,
+    "decays_at_least_6_db_with_no_fret": 0,
+    "down_decays_at_least_6_db_with_no_fret": 0,
+    "up_decays_at_least_6_db_with_no_fret": 0,
+    "convergence_failures": 0,
+    "simulator_rate": 48000,
+    "simulator_modes": 48
+  }
+}

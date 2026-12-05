@@ -1,19 +1,41 @@
 cmake_minimum_required(VERSION 3.22)
-project(VirtualGuitar LANGUAGES CXX)
+project(StringBench VERSION 0.2.0 LANGUAGES C CXX)
 
-add_library(virtual_guitar src/String.cpp src/Wire.cpp src/Pickup.cpp src/Telecaster.cpp)
-target_include_directories(virtual_guitar PUBLIC include)
-target_compile_features(virtual_guitar PUBLIC cxx_std_20)
+include(FetchContent)
+FetchContent_Declare(JUCE
+    URL https://codeload.github.com/juce-framework/JUCE/tar.gz/refs/tags/8.0.12
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+FetchContent_MakeAvailable(JUCE)
+
+juce_add_plugin(StringBench
+    COMPANY_NAME "Guitar Bench"
+    BUNDLE_ID com.stringbench.instrument
+    PLUGIN_MANUFACTURER_CODE Sbch
+    PLUGIN_CODE Strg
+    FORMATS VST3 Standalone
+    IS_SYNTH TRUE
+    NEEDS_MIDI_INPUT TRUE
+    VST3_CATEGORIES Instrument Synth
+    PRODUCT_NAME "Guitar Bench")
+
+target_sources(StringBench PRIVATE Source/Plugin.cpp Source/Editor.cpp)
+target_compile_features(StringBench PRIVATE cxx_std_17)
 if(MSVC)
-    target_compile_options(virtual_guitar PRIVATE /W4 /permissive-)
-else()
-    target_compile_options(virtual_guitar PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(StringBench PRIVATE /utf-8)
 endif()
+target_compile_definitions(StringBench PUBLIC
+    JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(StringBench PRIVATE
+    juce::juce_audio_utils juce::juce_audio_processors juce::juce_gui_basics
+    PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 
-add_executable(guitar_lab lab/main.cpp)
-target_link_libraries(guitar_lab PRIVATE virtual_guitar)
+set(STRING_BENCH_STANDALONE_DIRECTORY "${CMAKE_BINARY_DIR}/standalone" CACHE PATH
+    "Release output directory for the standalone instrument")
+set_target_properties(StringBench_Standalone PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${STRING_BENCH_STANDALONE_DIRECTORY}")
 
-enable_testing()
-add_executable(string_tests tests/StringTests.cpp)
-target_link_libraries(string_tests PRIVATE virtual_guitar)
-add_test(NAME string_physics COMMAND string_tests)
+add_executable(StringBenchProbe Tests/EngineProbe.cpp)
+target_compile_features(StringBenchProbe PRIVATE cxx_std_17)
+target_include_directories(StringBenchProbe PRIVATE Source)
+
+

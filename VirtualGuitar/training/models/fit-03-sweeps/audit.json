@@ -1,0 +1,224 @@
+{
+  "chosen_epoch": 12,
+  "training_phrases": 298,
+  "directed_training_notes": 7108,
+  "validation": [
+    {
+      "epoch": 1,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.6942019950124688,
+      "attack_mae_ms": 22.900986569282395,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 285,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1596,
+      "directed_pairs": 1606
+    },
+    {
+      "epoch": 2,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.7049563591022444,
+      "attack_mae_ms": 23.09500414731246,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 284,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1595,
+      "directed_pairs": 1606
+    },
+    {
+      "epoch": 3,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.6956047381546134,
+      "attack_mae_ms": 22.584051135568792,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 285,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1596,
+      "directed_pairs": 1606
+    },
+    {
+      "epoch": 4,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.705423940149626,
+      "attack_mae_ms": 22.544430668226298,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 285,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1596,
+      "directed_pairs": 1606
+    },
+    {
+      "epoch": 5,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.7052680798004988,
+      "attack_mae_ms": 22.61301749097089,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 285,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1596,
+      "directed_pairs": 1606
+    },
+    {
+      "epoch": 6,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.7086970074812967,
+      "attack_mae_ms": 22.404923271267105,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 285,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1596,
+      "directed_pairs": 1606
+    },
+    {
+      "epoch": 7,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.6984102244389028,
+      "attack_mae_ms": 22.40371704941521,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 285,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1596,
+      "directed_pairs": 1606
+    },
+    {
+      "epoch": 8,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.7051122194513716,
+      "attack_mae_ms": 22.386163787898226,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 285,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1596,
+      "directed_pairs": 1606
+    },
+    {
+      "epoch": 9,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.7033977556109726,
+      "attack_mae_ms": 22.43529475518706,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 285,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1596,
+      "directed_pairs": 1606
+    },
+    {
+      "epoch": 10,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.697786783042394,
+      "attack_mae_ms": 22.226175455782236,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 285,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1596,
+      "directed_pairs": 1606
+    },
+    {
+      "epoch": 11,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.7026184538653366,
+      "attack_mae_ms": 22.361601821807838,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 285,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1596,
+      "directed_pairs": 1606
+    },
+    {
+      "epoch": 12,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.7082294264339152,
+      "attack_mae_ms": 22.155669948999424,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 285,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1596,
+      "directed_pairs": 1606
+    },
+    {
+      "epoch": 13,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.712281795511222,
+      "attack_mae_ms": 22.299768838495723,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 285,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1596,
+      "directed_pairs": 1606
+    },
+    {
+      "epoch": 14,
+      "recordings_or_isolated_sweeps": 81,
+      "notes": 6416,
+      "string_accuracy": 0.7104114713216958,
+      "attack_mae_ms": 22.31057576104375,
+      "no_adjustment_mae_ms": 24.659346539763224,
+      "ordered_sweeps": 285,
+      "directed_sweeps": 293,
+      "ordered_pairs": 1596,
+      "directed_pairs": 1606
+    }
+  ],
+  "plover_untrained_muted_strokes": 38,
+  "previous": {
+    "electric_other_player": {
+      "recordings_or_isolated_sweeps": 912,
+      "notes": 3159,
+      "string_accuracy": 0.5679012345679012,
+      "attack_mae_ms": 61.76574727500395,
+      "no_adjustment_mae_ms": 73.76169498083068,
+      "ordered_sweeps": 363,
+      "directed_sweeps": 912,
+      "ordered_pairs": 2745,
+      "directed_pairs": 4005
+    },
+    "acoustic_other_player_and_patterns": {
+      "recordings_or_isolated_sweeps": 20,
+      "notes": 3014,
+      "string_accuracy": 0.6055076310550763,
+      "attack_mae_ms": 19.930306364352397,
+      "no_adjustment_mae_ms": 18.716651795511034,
+      "ordered_sweeps": 0,
+      "directed_sweeps": 0,
+      "ordered_pairs": 0,
+      "directed_pairs": 0
+    }
+  },
+  "continued": {
+    "electric_other_player": {
+      "recordings_or_isolated_sweeps": 912,
+      "notes": 3159,
+      "string_accuracy": 0.5701171256726812,
+      "attack_mae_ms": 30.55253480423096,
+      "no_adjustment_mae_ms": 73.76169498083068,
+      "ordered_sweeps": 912,
+      "directed_sweeps": 912,
+      "ordered_pairs": 4005,
+      "directed_pairs": 4005
+    },
+    "acoustic_other_player_and_patterns": {
+      "recordings_or_isolated_sweeps": 20,
+      "notes": 3014,
+      "string_accuracy": 0.5948905109489051,
+      "attack_mae_ms": 19.778668589474748,
+      "no_adjustment_mae_ms": 18.716651795511034,
+      "ordered_sweeps": 0,
+      "directed_sweeps": 0,
+      "ordered_pairs": 0,
+      "directed_pairs": 0
+    }
+  }
+}

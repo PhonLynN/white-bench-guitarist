@@ -1,0 +1,340 @@
+{
+  "parameters": 46203,
+  "seed": 642,
+  "training": {
+    "acoustic_phrases": 160,
+    "electric_sweeps": 179,
+    "notes": 28293
+  },
+  "chosen_epoch": 14,
+  "validation": [
+    {
+      "epoch": 1,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 1.119011688232422,
+      "onset_mae_ms": 22.406679437238296,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.5493906350224503,
+      "mode_mean_spread_ms": 6.328184188720982,
+      "most_likely_mode_counts": [
+        0,
+        40,
+        0
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.5207877461706784
+    },
+    {
+      "epoch": 2,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.950987720489502,
+      "onset_mae_ms": 22.312710833639585,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.6326170622193714,
+      "mode_mean_spread_ms": 5.6668772046738605,
+      "most_likely_mode_counts": [
+        0,
+        3,
+        37
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.5205689277899344
+    },
+    {
+      "epoch": 3,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.8503213405609131,
+      "onset_mae_ms": 22.22744753394895,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.6600384862091084,
+      "mode_mean_spread_ms": 4.223093591871503,
+      "most_likely_mode_counts": [
+        0,
+        1,
+        39
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.5
+    },
+    {
+      "epoch": 4,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.9293704390525818,
+      "onset_mae_ms": 22.209285593217068,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.6757536882617062,
+      "mode_mean_spread_ms": 5.048933623154301,
+      "most_likely_mode_counts": [
+        0,
+        2,
+        38
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.49562363238512036
+    },
+    {
+      "epoch": 5,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.8341922402381897,
+      "onset_mae_ms": 22.142582457223483,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.6598781270044901,
+      "mode_mean_spread_ms": 2.715234706105725,
+      "most_likely_mode_counts": [
+        0,
+        1,
+        39
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.4962800875273523
+    },
+    {
+      "epoch": 6,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.811045515537262,
+      "onset_mae_ms": 21.975902383179285,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.641757536882617,
+      "mode_mean_spread_ms": 2.5287054169363317,
+      "most_likely_mode_counts": [
+        0,
+        2,
+        38
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.5059080962800875
+    },
+    {
+      "epoch": 7,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.7990749597549438,
+      "onset_mae_ms": 22.343066599309047,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.6659717767799872,
+      "mode_mean_spread_ms": 3.3664885035362344,
+      "most_likely_mode_counts": [
+        0,
+        1,
+        39
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.4892778993435449
+    },
+    {
+      "epoch": 8,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.7845367074012757,
+      "onset_mae_ms": 22.04164543205835,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.6810455420141116,
+      "mode_mean_spread_ms": 3.3603265625170797,
+      "most_likely_mode_counts": [
+        0,
+        2,
+        38
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.4886214442013129
+    },
+    {
+      "epoch": 9,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.7585882782936096,
+      "onset_mae_ms": 22.019323751605473,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.664047466324567,
+      "mode_mean_spread_ms": 2.4442583751163403,
+      "most_likely_mode_counts": [
+        0,
+        2,
+        38
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.4971553610503282
+    },
+    {
+      "epoch": 10,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.7636934757232666,
+      "onset_mae_ms": 22.079660911283277,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.6658114175753689,
+      "mode_mean_spread_ms": 2.3693821387293177,
+      "most_likely_mode_counts": [
+        1,
+        1,
+        38
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.500218818380744
+    },
+    {
+      "epoch": 11,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.7774472594261169,
+      "onset_mae_ms": 21.791382367591865,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.6698203976908275,
+      "mode_mean_spread_ms": 3.925680144716636,
+      "most_likely_mode_counts": [
+        0,
+        2,
+        38
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.513347921225383
+    },
+    {
+      "epoch": 12,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.7903299570083618,
+      "onset_mae_ms": 21.940490332506165,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.6815266196279667,
+      "mode_mean_spread_ms": 4.594708835169066,
+      "most_likely_mode_counts": [
+        1,
+        2,
+        37
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.5166301969365427
+    },
+    {
+      "epoch": 13,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.8182834982872009,
+      "onset_mae_ms": 22.202127039733604,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.6821680564464401,
+      "mode_mean_spread_ms": 5.337134432429185,
+      "most_likely_mode_counts": [
+        7,
+        6,
+        27
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.5019693654266958
+    },
+    {
+      "epoch": 14,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.7584861040115356,
+      "onset_mae_ms": 21.85090291173143,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.686337395766517,
+      "mode_mean_spread_ms": 2.791330935463003,
+      "most_likely_mode_counts": [
+        9,
+        3,
+        28
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.5010940919037199
+    },
+    {
+      "epoch": 15,
+      "phrases": 40,
+      "notes": 6236,
+      "joint_loss": 0.764876663684845,
+      "onset_mae_ms": 22.158836415619962,
+      "score_grid_mae_ms": 23.127070092707,
+      "string_accuracy": 0.687299550994227,
+      "mode_mean_spread_ms": 2.765973539674395,
+      "most_likely_mode_counts": [
+        4,
+        2,
+        34
+      ],
+      "within_score_onset_pairs": 4570,
+      "within_score_onset_order_accuracy": 0.5481400437636762
+    }
+  ],
+  "unseen_guitarset_player": {
+    "phrases": 60,
+    "notes": 8715,
+    "joint_loss": 0.8034735843539238,
+    "onset_mae_ms": 20.439592781602244,
+    "score_grid_mae_ms": 19.119897022866002,
+    "string_accuracy": 0.6667814113597246,
+    "mode_mean_spread_ms": 2.8490242690245484,
+    "most_likely_mode_counts": [
+      12,
+      11,
+      37
+    ],
+    "within_score_onset_pairs": 6579,
+    "within_score_onset_order_accuracy": 0.45766833865329076
+  },
+  "unseen_guitarset_player_and_patterns": {
+    "phrases": 20,
+    "notes": 3014,
+    "joint_loss": 0.78635040918986,
+    "onset_mae_ms": 19.930306416877507,
+    "score_grid_mae_ms": 18.716651788774165,
+    "string_accuracy": 0.6055076310550763,
+    "mode_mean_spread_ms": 2.851539030517393,
+    "most_likely_mode_counts": [
+      4,
+      6,
+      10
+    ],
+    "within_score_onset_pairs": 2171,
+    "within_score_onset_order_accuracy": 0.47904191616766467
+  },
+  "unseen_electric_player_sweeps_automatic": {
+    "phrases": 912,
+    "notes": 3159,
+    "joint_loss": 4.247817516326904,
+    "onset_mae_ms": 70.92117927726753,
+    "score_grid_mae_ms": 73.76169492668366,
+    "string_accuracy": 0.5663184552073441,
+    "mode_mean_spread_ms": 5.372449354975873,
+    "most_likely_mode_counts": [
+      0,
+      295,
+      617
+    ],
+    "within_score_onset_pairs": 4005,
+    "within_score_onset_order_accuracy": 0.5782771535580524
+  },
+  "unseen_electric_player_sweeps_direction_supplied": {
+    "phrases": 912,
+    "notes": 3159,
+    "joint_loss": 3.702817172334905,
+    "onset_mae_ms": 61.7657470135428,
+    "score_grid_mae_ms": 73.76169492668366,
+    "string_accuracy": 0.5679012345679012,
+    "mode_mean_spread_ms": 5.4814815181885335,
+    "most_likely_mode_counts": [
+      1,
+      296,
+      615
+    ],
+    "within_score_onset_pairs": 4005,
+    "within_score_onset_order_accuracy": 0.6853932584269663
+  },
+  "timing_targets": {
+    "GuitarSet": "Observed attack relative to reconstructed score grid",
+    "Guitar-TECHS": "Observed attack relative to recorded chord centre"
+  },
+  "supervised_outputs": [
+    "string_choice",
+    "relative_attack_time"
+  ],
+  "direction_condition": "Observed monotone string order as a proxy for the requested direction"
+}

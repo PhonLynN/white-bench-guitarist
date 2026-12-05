@@ -1,0 +1,39 @@
+{
+  "fit_observations": 672,
+  "validation_observations": 128,
+  "best_epoch": 71,
+  "initial_loss": 2.169326066970825,
+  "validation_loss": 0.29601243138313293,
+  "complete_simulated_sweeps": 767,
+  "omitted_held_anchor_observations": 160,
+  "score": {
+    "events": 56,
+    "cuts": 38,
+    "down": 24,
+    "up": 14
+  },
+  "untrained_proposals": {
+    "complete_and_ordered": 36,
+    "count": 38,
+    "two_loaded_pads_on_all_target_wires": 22,
+    "no_fret_support_in_attack": 34,
+    "median_energy_decay_db_when_complete": -5.81669064717788,
+    "median_quietest_wire_attack_db_when_complete": -47.367176114124874,
+    "decays_at_least_6_db_with_no_fret": 17,
+    "convergence_failures": 0,
+    "simulator_rate": 48000,
+    "simulator_modes": 48
+  },
+  "learned_actions": {
+    "complete_and_ordered": 38,
+    "count": 38,
+    "two_loaded_pads_on_all_target_wires": 38,
+    "no_fret_support_in_attack": 35,
+    "median_energy_decay_db_when_complete": -13.114585745148563,
+    "median_quietest_wire_attack_db_when_complete": -43.67816503603069,
+    "decays_at_least_6_db_with_no_fret": 29,
+    "convergence_failures": 0,
+    "simulator_rate": 48000,
+    "simulator_modes": 48
+  }
+}

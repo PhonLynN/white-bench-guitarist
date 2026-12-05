@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To the Next · Virtual Electric Guitar</title>
+  <style>
+    :root { color-scheme: light; --ink: #191919; --muted: #555; --line: #d9d9d9; --panel: #f6f6f6; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+    main { max-width: 70rem; margin: 0 auto; padding: 4.5rem clamp(1.2rem, 5vw, 3.75rem) 5rem; }
+    header { padding-bottom: 2rem; }
+    h1, h2, h3 { line-height: 1.17; text-wrap: balance; }
+    h1 { margin: 0; font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 650; letter-spacing: -.075em; }
+    h2 { margin: 0 0 1.2rem; font-size: clamp(1.6rem, 4vw, 2.35rem); letter-spacing: -.04em; }
+    h3 { margin: 1.55rem 0 .55rem; font-size: 1.12rem; }
+    p { margin: 0 0 .85rem; max-width: 76ch; }
+    .lead { font-size: clamp(1.12rem, 3vw, 1.45rem); max-width: 39em; margin: 1rem 0 .9rem; }
+    .date, .caption { color: var(--muted); font-size: .9rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; border-top: 1px solid var(--line); padding: 1rem 0; }
+    section { border-top: 1px solid var(--line); padding: 2.25rem 0 1.75rem; }
+    a { color: inherit; text-underline-offset: .19em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: .2em; }
+    code { font: .88em ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    pre { background: var(--panel); padding: .85rem 1rem; overflow-x: auto; line-height: 1.5; }
+    pre code { overflow-wrap: normal; }
+    ol, ul { margin: .65rem 0 1rem; padding-left: 1.3rem; }
+    li + li { margin-top: .45rem; }
+    figure { margin: 1.25rem 0 1.65rem; }
+    .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 .6rem; padding: 0; list-style: none; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .flow li { margin: 0; padding: .9rem; background: var(--panel); }
+    .flow strong { display: block; }
+    .flow span { font-size: .9rem; color: var(--muted); }
+    table { border-collapse: collapse; width: 100%; margin: .5rem 0 1rem; }
+    caption { text-align: left; padding: 0 0 .45rem; font-weight: 650; }
+    th, td { padding: .6rem .65rem; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+    thead th { background: var(--panel); }
+    tbody th { min-width: 9rem; font-weight: 600; }
+    .table-scroll { overflow: auto; }
+    .table-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: .2em; }
+    dl { display: grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: .6rem 1.3rem; }
+    dt { font-weight: 600; }
+    dd { margin: 0; }
+    @media (max-width: 48rem) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 29rem) { main { padding-top: 2.5rem; } dl { grid-template-columns: 1fr; } dd { margin-bottom: .55rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>To the Next</h1>
+    <p class="lead">A virtual electric guitar driven by a physical instrument model and an AI performance translator that runs on the user’s machine.</p>
+    <p class="date">Project snapshot · <time datetime="2026-12-05">December 5, 2026</time></p>
+  </header>
+  <nav aria-label="Contents">
+    <a href="#goal">Goal</a><a href="#architecture">Architecture</a><a href="#training">Training</a>
+    <a href="#status">Current status</a><a href="#verification">Verification</a><a href="#next">Next work</a>
+  </nav>
+
+  <section id="goal">
+    <h2>Goal</h2>
+    <p>Build a VST3 instrument that plays a complete MIDI performance as a guitarist would. The player supplies notes, velocity, articulation switches and performance controls. A local model interprets the phrase, prepares both hands and renders the electrical output of their interaction with the guitar.</p>
+    <p>The performance should preserve rhythm, accents and explicit instructions while giving repetitions natural differences in timing, attack and contact. A release squeak, brief fret buzz, slide noise or muted strum should arise from the same string and hand interactions that produce the pitched notes. The target is a believable single note as well as a coherent phrase moving between rhythm guitar and lead.</p>
+  </section>
+
+  <section id="architecture">
+    <h2>Architecture</h2>
+    <figure>
+      <ol class="flow">
+        <li><strong>Score and controls</strong><span>MIDI events, tempo, velocity and articulation intent</span></li>
+        <li><strong>Performance translator</strong><span>Fingering, timing, accents and continuous motion targets</span></li>
+        <li><strong>Hands and instrument</strong><span>Human reach, tool contact, fret support and string vibration</span></li>
+        <li><strong>Electrical output</strong><span>Pickup flux, selector, volume and tone network, cable and load</span></li>
+      </ol>
+      <figcaption class="caption">The intended end-to-end path. The components currently run in separate prototypes.</figcaption>
+    </figure>
+
+    <h3>MIDI and expressive intent</h3>
+    <p>The translator is designed to see complete phrases when the host workflow can supply them. Advance context matters when a finger can stay down to let a note ring, when a barre must be prepared, and when the next fingering requires the whole hand to move. The live-input path will need bounded lookahead and a policy for edits, seeks and playback starts.</p>
+    <p>Performance-note velocity requests picking strength. Palm pressure has its own control and can range from open ringing to near-total damping. Left-hand cut strumming has separate intent. The score can express ordinary playing, harmonics, slides, hammer-ons and pull-offs, tapping, bends and modulation. A bend message can describe a target and timing, with the translator shaping the hand motion. Sweep direction can be inferred or explicitly requested. A per-string mode can specify target pitches and attack strengths. The mapping is a working draft. <a href="VirtualGuitar/MIDI%20%E6%BC%94%E5%A5%8F%E6%8E%A7%E5%88%B6%E8%8D%89%E6%A1%88.html">MIDI control draft</a></p>
+
+    <h3>Left hand and right hand</h3>
+    <p>Each modeled hand has a wrist and five articulated digits. The hand layer accepts fingertip or joint targets, limits reach and joint speed, checks interference, and converts posture into compliant contact surfaces. The fretting hand supplies finger pads and barre contact. Its motion and pressure determine fret support, note clarity, release and residual touch. A cut strum can leave several finger pads on the strings after fretting pressure is released.</p>
+    <p>The picking hand can drive a gripped pick or use a finger. A sweep follows one continuous path across the strings. Its speed, approach, depth and angle can change within the stroke, and its reach can leave strings untouched. Pick geometry, mass and compliance govern the contact response. The physical solver computes the sequence of impacts and the force on each string. <a href="VirtualGuitar/include/vg/Hand.hpp">Hand interface</a> · <a href="VirtualGuitar/include/vg/LeftHand.hpp">Left-hand controls</a> · <a href="VirtualGuitar/include/vg/RightHand.hpp">Right-hand controls</a></p>
+
+    <h3>Strings, frets and nonlinear contact</h3>
+    <p>The C++20 reference solver keeps the vibrating state of each whole string as supports and contact points change. It models two transverse polarizations, bending stiffness and tension changes caused by stretching. String construction contributes mass and stiffness. Finite fret crowns, setup clearances, neck relief, friction and compliant tools determine which contacts form and how they dissipate energy. A pick or finger that reaches several strings shares one mechanical state with all of them. <a href="VirtualGuitar/include/vg/String.hpp">String and guitar interfaces</a> · <a href="VirtualGuitar/src/Wire.cpp">String construction</a></p>
+    <p>The reference model uses fixed string ends and provisional setup and material parameters. The mechanical response of the bridge, nut, neck and body, the geometry and compliance of the fretting hand, and wound-string surface effects still need calibration or further modeling.</p>
+
+    <h3>Pickup to output jack</h3>
+    <p>The reference instrument estimates induced voltage from changing magnetic flux over each pickup’s sensing region. Its modern Telecaster-style circuit combines two coil sources through a bridge, parallel or neck selector. Both pickups share the load in the parallel position. The volume wiper drives the jack, cable capacitance and receiving input impedance. The tone pot and capacitor load the selector bus. The wiring topology and nominal values provide a starting point for measurements of pickup geometry, coil behavior and the complete DI signal path. <a href="VirtualGuitar/include/vg/Pickup.hpp">Magnetic pickup</a> · <a href="VirtualGuitar/include/vg/Telecaster.hpp">Telecaster circuit</a></p>
+
+    <h3>Plugin and execution</h3>
+    <p>The root JUCE project builds a standalone instrument and a VST3. Its current audio path uses the existing real-time waveguide engine with Strat-style pickup and selector processing. It handles host MIDI and exposes editable parameters and fretboard indicators. The reference solver, Python translator and its weights live under <code>VirtualGuitar/</code>. The intended integration prepares motion away from the audio callback and supplies the renderer with timestamped actions. Native inference, transport integration and a real-time implementation checked against the reference solver are still open. <a href="Source/Plugin.cpp">Plugin integration</a> · <a href="Source/Engine.h">Current real-time engine</a> · <a href="VirtualGuitar/CMakeLists.txt">Reference project</a></p>
+  </section>
+
+  <section id="training">
+    <h2>Training the translator</h2>
+    <p>The design calls for one phrase-level performance model shared across techniques. The current PyTorch lineage uses a small transformer, with outputs for string assignment, timing and static fretting. The cut experiment keeps the earlier weights and adds an <code>X</code> token and a learned predictor of physical contact outcomes. It ranks complete left- and right-hand action candidates together. The latest checkpoint has 79,406 parameters. <a href="VirtualGuitar/training/train_performance.py">Phrase model</a> · <a href="VirtualGuitar/training/train_sweep_contacts.py">Contact training</a></p>
+    <p>GuitarSet and Guitar-TECHS provide recorded attacks and string timing for the earlier models. Chords-DB provides static fretting diagrams, including barre fingerings. The separate wrist experiment uses recorded wrist motion as a proxy and remains outside the current contact checkpoint. The cut training uses simulated contact and vibration outcomes. It has no measured human finger pressure, pick angle, grip force or coordinated hand trajectories for those strokes. <a href="https://zenodo.org/records/3371780">GuitarSet</a> · <a href="https://zenodo.org/records/14963133">Guitar-TECHS</a> · <a href="https://github.com/tombatossals/chords-db">Chords-DB</a> · <a href="https://github.com/Klangio/guitar-strumming-transcription">Klangio strumming dataset</a></p>
+    <p>For cuts, the simulator varies the pick path and pad count, placement and release. It reports the strings reached, pad loads, fret support and early and late string energy. The model learns which actions satisfy those physical conditions. Sampling whole compatible actions allows correlated variation. Human timing, accents, preparation and incidental contact across a phrase still require training data that capture those relationships. <a href="VirtualGuitar/training/sweep_observations.py">Observation sampling</a> · <a href="VirtualGuitar/training/SweepSamples.cpp">Physical measurements</a></p>
+  </section>
+
+  <section id="status">
+    <h2>Current status</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Implementation status">
+      <table>
+        <thead><tr><th scope="col">Component</th><th scope="col">Demonstrated</th><th scope="col">Open</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Instrument and signal path</th><td>Full-length strings, fret and tool interaction, multi-string contact, magnetic pickups and a loaded Telecaster-style DI circuit in the reference lab.</td><td>Measured setup and materials, structural coupling and matched-guitar DI calibration. Low-note attack, string-specific articulation, register balance and fine contact noise still need listening and measurement.</td></tr>
+          <tr><th scope="row">Playable gestures</th><td>Lab demonstrations of picking, strumming in both directions, left-hand cut strums, palm damping, barre fretting, hammer-ons, pull-offs, slides, bends, fingerpicking, tapping with either hand, and harmonic contact.</td><td>Continuous transitions between gestures and verified coverage through the translator. Several demonstrations use authored lab motions.</td></tr>
+          <tr><th scope="row">Left-hand planning</th><td>Static finger and barre assignments and string choices for pitched material. The cut model can propose multiple simultaneous pad contacts.</td><td>Learn when to retain fingers, let notes ring or change shape. Joint timing and pressure across fast passages, bends and mixed techniques still need supervision.</td></tr>
+          <tr><th scope="row">Timing and pick motion</th><td>Learned per-note attack timing and directed within-sweep string order. Cut proposals coordinate sweep depth, angle and duration with left-hand release.</td><td>Phrase-level groove, natural repeat variation and reliable mapping from musical accents to perceived attack. Median simulated attack energy was nearly identical for upstrokes and downstrokes in the latest cut test.</td></tr>
+          <tr><th scope="row">VST3 and controls</th><td>Separate JUCE plugin and standalone targets with the current real-time engine.</td><td>Native AI-to-hand-to-audio integration, automation of the new controls and compatibility and performance tests in a host.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="verification">
+    <h2>Verification</h2>
+    <p>The latest experiment used two simulation resolutions and 1,048 fitting observations. A four-bar score supplied 38 cut strokes at fret anchors held out of fitting. Each cut was evaluated independently at 48 kHz in the reference model.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Cut-stroke simulation results">
+      <table>
+        <caption>Held-out cut strokes</caption>
+        <thead><tr><th scope="col">Measured condition</th><th scope="col">Learned actions</th><th scope="col">Same pick motion with left pads removed</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">All target strings reached in the given direction</th><td>38 / 38</td><td>38 / 38</td></tr>
+          <tr><th scope="row">At least two loaded pads on each target string</th><td>38 / 38</td><td>0 / 38</td></tr>
+          <tr><th scope="row">At least 6 dB of energy decay, with no fret support at the attack</th><td>36 / 38</td><td>0 / 38</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The paired test isolates the effect of the left-hand pads. Two downstrokes still showed brief fret support in the attack. The energy figures describe simulated string motion. Perceptual deadness, pick texture and the complete transition from a ringing chord to a cut and back still need a continuous render and listening comparison. <a href="VirtualGuitar/training/models/fit-09-sweep-contacts/training-audit.json">Full simulation audit</a> · <a href="VirtualGuitar/training/models/fit-09-sweep-contacts/performance.pt">Checkpoint</a></p>
+    <p>Physical verification traces the chain from gesture and contact load through string energy, pickup voltage and the loaded jack. Matched DI recordings should compare fixed-gain dynamics and level-matched attack character. Listening should judge the individual string attacks, low-frequency impact, pitch residue and the feel of the phrase. Numerical checks diagnose where those differences begin. <a href="VirtualGuitar/tests/StringTests.cpp">Reference tests</a> · <a href="Tests/EngineProbe.cpp">Real-time engine probes</a></p>
+  </section>
+
+  <section id="next">
+    <h2>Next work</h2>
+    <ol>
+      <li>Replay consecutive pitched sweeps and cuts on the same physical state. Verify that a finger can unload a chord, continue damping, and settle into the next shape without an artificial drop to silence.</li>
+      <li>Capture synchronized direct recordings and hand motion with repeated attacks at the same requested velocity. Include variation in accent, direction, tempo, guitar setup and technique, and reserve complete takes and players for validation.</li>
+      <li>Train the full translator on transitions involving chord changes, retained fingers, sustained notes and passages that mix rhythm and lead. Evaluate timing against the intended groove and keep explicit MIDI controls reliable across repeated model runs.</li>
+      <li>Measure the real instrument at each stage of the signal path, then carry the verified behavior into a native, real-time VST3 pipeline. Test dense MIDI, transport changes, automation and audio-thread performance.</li>
+    </ol>
+  </section>
+
+  <section id="project-files">
+    <h2>Project files</h2>
+    <dl>
+      <dt><a href="Source/">Source/</a> and <a href="Tests/">Tests/</a></dt><dd>JUCE plugin, editor, real-time engine and instrumentation.</dd>
+      <dt><a href="VirtualGuitar/include/vg/">VirtualGuitar/include/vg/</a> and <a href="VirtualGuitar/src/">src/</a></dt><dd>Hand, gesture, instrument and electrical model interfaces and implementation.</dd>
+      <dt><a href="VirtualGuitar/lab/">VirtualGuitar/lab/</a></dt><dd>Offline physical experiments with WAV and contact-trace output.</dd>
+      <dt><a href="VirtualGuitar/training/">VirtualGuitar/training/</a></dt><dd>Training, simulation sampling, evaluation and versioned checkpoints.</dd>
+    </dl>
+    <p>Build and test the reference engine from the repository root with a C++20 toolchain. The root JUCE application has its own CMake build.</p>
+    <pre><code>cmake -S VirtualGuitar -B VirtualGuitar/build
+cmake --build VirtualGuitar/build --config Release
+ctest --test-dir VirtualGuitar/build -C Release --output-on-failure</code></pre>
+  </section>
+</main>
+</body>
+</html>

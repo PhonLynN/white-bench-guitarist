@@ -1,0 +1,23 @@
+{
+  "source": "https://www.kaggle.com/datasets/jacksonlightfoot/guitar-transcription-dataset",
+  "source_license": "CC BY-NC-SA 4.0, research evaluation only",
+  "annotation_coverage": {
+    "videos": 25,
+    "frames": 1995,
+    "barre_flagged_frames": 250,
+    "timestamps_without_frame_labels": 186,
+    "frames_with_multiple_digits_on_one_string": 1080,
+    "median_frame_interval_ms": 166.66666999999967,
+    "observed_state_changes": 500,
+    "changes_with_an_unchanged_contact": 356
+  },
+  "independent_static_test": {
+    "voicings": 62,
+    "complete_fingering_correct": 37,
+    "pressed_string_digit_accuracy": 0.6052631578947368,
+    "barre_voicings": 0,
+    "correct_barre_assignments": 0,
+    "same_digit_different_frets": 0
+  },
+  "input": "Observed pressed strings and frets. Unobserved open strings are omitted."
+}

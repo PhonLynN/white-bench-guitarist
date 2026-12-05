@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIDI 演奏控制草案</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: MiSans, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+      color: #181818;
+      background: #fff;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .page { width: min(960px, calc(100% - 64px)); margin: 0 auto; }
+    header { padding: 56px 0 22px; border-bottom: 1px solid #dedede; }
+    h1, h2 { line-height: 1.28; font-weight: 700; }
+    h1 { margin: 0 0 8px; font-size: clamp(29px, 5vw, 43px); }
+    h2 { margin: 0 0 16px; font-size: 23px; }
+    h3 { margin: 22px 0 8px; font-size: 17px; }
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+    .meta, .note { color: #505050; font-size: .9rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-bottom: 1px solid #dedede; }
+    nav a { color: #333; text-decoration: none; font-size: .91rem; }
+    nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+    main { padding-bottom: 56px; }
+    section { padding: 28px 0; border-bottom: 1px solid #dedede; }
+    .scroll { overflow-x: auto; }
+    .scroll:focus-visible { outline: 2px solid #333; outline-offset: 3px; }
+    .scroll + p { margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid #e2e2e2; }
+    thead th { background: #f4f4f4; font-weight: 650; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tbody th { font-weight: 650; }
+    .keys th:first-child { width: 95px; }
+    .keys th:nth-child(3), .state { width: 88px; white-space: nowrap; }
+    .state { color: #494949; font-size: .88rem; }
+    .bank th:first-child { width: 90px; }
+    .bank th:nth-child(2) { width: 180px; }
+    .note { margin-top: 8px; }
+    ul { margin: 0; padding-left: 1.36em; }
+    li + li { margin-top: 8px; }
+    code { font: .91em Consolas, "SFMono-Regular", monospace; background: #f1f1f1; padding: .05em .3em; border-radius: 3px; }
+    .rule { border-left: 3px solid #222; padding: 2px 0 2px 14px; margin: 0 0 18px; }
+    @media (max-width: 600px) {
+      .page { width: calc(100% - 32px); }
+      header { padding-top: 30px; }
+      section { padding: 22px 0; }
+      h2 { font-size: 20px; }
+      th, td { padding: 8px 6px; }
+      .keys th:first-child { width: 50px; }
+      .keys th:nth-child(3), .state { width: 60px; }
+      .state { font-size: .8rem; }
+      .bank th:first-child { width: 64px; }
+      .bank th:nth-child(2) { width: 30%; }
+    }
+    @page { margin: 17mm; }
+    @media print {
+      .page { width: 100%; }
+      header { padding-top: 0; }
+      nav { display: none; }
+      section { padding: 16px 0; }
+      main { padding-bottom: 0; }
+      h2, h3 { break-after: avoid; }
+      tr, li { break-inside: avoid; }
+      .scroll { overflow: visible; }
+      table { min-width: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1 id="top">MIDI 演奏控制草案</h1>
+      <p class="meta">讨论快照 · <time datetime="2026-12-04">2026-12-04</time></p>
+      <p>这份草案记录目前的用户层输入。键位、力度含义和触发方式都可以重新设计，以最近更新的内容为准。</p>
+    </header>
+
+    <nav aria-label="目录">
+      <a href="#keys">发音键</a><a href="#string-input">逐弦输入</a><a href="#strum">扫弦与切弦</a><a href="#bend">推弦</a><a href="#pending">待确认</a>
+    </nav>
+
+    <main>
+      <section id="keys" aria-labelledby="keys-title">
+        <h2 id="keys-title">发音键</h2>
+        <p class="rule"><strong>C0 自己的力度控制右手掌根压制，演奏音符自己的力度控制弹拨强度。</strong> 两条控制各自独立，所以可以重拨但压得很闷，也可以轻拨而保持清亮。</p>
+        <div class="scroll" role="region" aria-label="发音键表" tabindex="0">
+          <table class="keys">
+            <thead><tr><th scope="col">键位</th><th scope="col">当前定义</th><th scope="col">状态</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">C0</th><td>普通发音下的掌根压制控制。用 C0 的力度连续调节压制，低端可压到接近死音，再逐渐过渡到带音高的闷音和普通音。</td><td class="state">已明确</td></tr>
+              <tr><th scope="row">C♯0</th><td>泛音。与 D0 分开时，建议这里专指自然泛音。</td><td class="state">已明确¹</td></tr>
+              <tr><th scope="row">D0</th><td>搓泛音（Pinch Harmonic）。拨片拨过弦时，右手拇指侧紧接着轻擦琴弦。</td><td class="state">已明确</td></tr>
+              <tr><th scope="row">D♯0</th><td>无头无尾滑音。具体滑动轨迹由翻译层结合乐句生成。</td><td class="state">已明确</td></tr>
+              <tr><th scope="row">E0</th><td>滑音。建议用于两个音之间的同弦连奏滑动。</td><td class="state">已明确¹</td></tr>
+              <tr><th scope="row">F0</th><td>击勾弦。建议按同弦目标品的位置区分击与勾，勾弦前安排低品手指就位。</td><td class="state">已明确¹</td></tr>
+              <tr><th scope="row">G0</th><td>点弦。现有动作有左手点弦和右手点弦，手别怎么指定待定。</td><td class="state">已明确¹</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">¹ 已明确的是键位对应的发音类别。具体触发条件和细分演奏法仍可调整。</p>
+      </section>
+
+      <section id="string-input" aria-labelledby="string-title">
+        <h2 id="string-title">逐弦输入</h2>
+        <p>普通 MIDI 输入用音符的音高和力度演奏，翻译层分配弦位。逐弦输入把弦号、目标音和弹奏力度分开，方便直接写出某个具体指形。两种输入都能交给同一个拨弦或扫弦动作。</p>
+        <div class="scroll" role="region" aria-label="逐弦输入组" tabindex="0">
+          <table class="bank">
+            <thead><tr><th scope="col">键组</th><th scope="col">键位选什么</th><th scope="col">力度选什么</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">从 C3 起</th><td>每个半音对应一根弦</td><td>力度选这根弦的目标音，可将力度分档对应品位。键位和力度一起定音。</td></tr>
+              <tr><th scope="row">从 C4 起</th><td>同一组弦的逐弦索引</td><td>力度设定对应弦的弹奏力度。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>分档示例</h3>
+        <p>以 24 品琴为例，空弦加 24 个品共 25 档。把可用于 Note On 的力度 <code>1–127</code> 尽量均分，空弦为 <code>1–6</code>，一品为 <code>7–11</code>，二品为 <code>12–16</code>。弦数按乐器配置，当前两组相隔 12 个半音。</p>
+        <p class="note">待定项包括弦号排列顺序、实际 MIDI 编号、普通输入与逐弦输入如何切换、分档是否随琴变化，以及 C3／C4 事件只设状态还是也触发拨弦。</p>
+      </section>
+
+      <section id="strum" aria-labelledby="strum-title">
+        <h2 id="strum-title">扫弦与切弦</h2>
+        <p>平时由翻译层从 MIDI 识别扫弦。音符的时间分布和可用弦位可以作为线索。扫弦指形直接从当前音组推导，也可以用逐弦输入指定。强制键用来把某一下的方向或时机写准。</p>
+        <div class="scroll" role="region" aria-label="扫弦与切弦键位" tabindex="0">
+          <table class="keys">
+            <thead><tr><th scope="col">键位</th><th scope="col">当前定义</th><th scope="col">状态</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A0</th><td>强制下扫一次。</td><td class="state">暂定</td></tr>
+              <tr><th scope="row">A♯0</th><td>强制上扫一次。</td><td class="state">暂定</td></tr>
+              <tr><th scope="row">B0</th><td>切弦一次，方向建议为下扫。</td><td class="state">暂定</td></tr>
+              <tr><th scope="row">C1</th><td>切弦一次，方向建议为上扫。</td><td class="state">暂定</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>切弦是扫过左手制音的弦所产生的短促噪声。</strong> 可以在没有按住和弦时单独触发。这四个触发键自己的力度控制当次扫弦强弱。</p>
+        <h3>合并规则建议</h3>
+        <ul>
+          <li>强制键和同一拍的目标音组到达时，合成一次扫弦。只有强制键到达时，可以重扫当前按住的指形。</li>
+          <li>MIDI 已经写出错开的发音时间时，把它们作为触弦目标。同一时刻的一组音也可能是齐拨，需要结合当前右手方式判断。</li>
+          <li>扫弦方向、起止弦和持续时间使用独立的动作参数。逐弦力度与整次扫弦力度如何合成仍待定。</li>
+        </ul>
+      </section>
+
+      <section id="bend" aria-labelledby="bend-title">
+        <h2 id="bend-title">推弦</h2>
+        <p class="rule"><strong>MIDI 弯音（Pitch Bend）提供目标音程和时机。翻译层根据它安排推起、保持和回落的手势。</strong></p>
+        <p>建议第一版以事件时间表示起推，回中表示开始回落。整段 MIDI 可预读时，也可以定义「在这个时刻推到位」的输入。</p>
+        <p class="note">待定项包括弯音范围、事件标记起推还是到达、推弦中改变目标时怎么接、和弦里推哪一个音，以及是否支持音符开始前预推。</p>
+      </section>
+
+      <section id="pending" aria-labelledby="pending-title">
+        <h2 id="pending-title">待确认</h2>
+        <ul>
+          <li><strong>编号和状态</strong> · 固定每个键的 MIDI 音符编号。确定发音键是一次性、按住有效还是持续到下次切换，及 Note Off 如何松指或制音。</li>
+          <li><strong>掌根曲线</strong> · 确定 C0 力度范围怎样对应死音、闷音和完全放开，以及扫弦何时读取这个设置。</li>
+          <li><strong>连奏与泛音</strong> · 定义滑音和击勾弦的源音、目标音配对及回退规则。确定点弦手别、泛音输入的音高指基音还是实际发出的泛音，以及搓泛音阶次怎么选。</li>
+          <li><strong>逐弦组与扫弦</strong> · 确定 C3／C4 设置的有效期、是否顺带发声、力度合成规则、切弦键方向和自动判定的触发条件。</li>
+          <li><strong>推弦时间与目标</strong> · 确定时间语义、弯音范围、作用音及回中行为。</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

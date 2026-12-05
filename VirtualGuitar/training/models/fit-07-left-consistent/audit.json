@@ -1,0 +1,845 @@
+{
+  "chosen_epoch": 73,
+  "source": "https://github.com/tombatossals/chords-db",
+  "source_pin": "df06fa7b425cf5fd29485ff6591236b3557e3fac",
+  "target": "Finger identity for sounding fretted strings in discrete chord diagrams",
+  "training_voicings": 2112,
+  "training_shape_families": 703,
+  "heldout_shape_families": 140,
+  "rejected_labels": {
+    "missing_digit": 12,
+    "inconsistent_contact_assignment": 1
+  },
+  "heldout": {
+    "voicings": 430,
+    "complete_fingering_correct": 209,
+    "pressed_string_digit_accuracy": 0.827713382507903,
+    "barre_voicings": 245,
+    "correct_barre_assignments": 193,
+    "same_digit_different_frets": 0
+  },
+  "heldout_raw_model": {
+    "voicings": 430,
+    "complete_fingering_correct": 183,
+    "pressed_string_digit_accuracy": 0.8177028451001054,
+    "barre_voicings": 245,
+    "correct_barre_assignments": 212,
+    "same_digit_different_frets": 59
+  },
+  "physical_constraints": {
+    "one_fret_per_digit_in_static_pose": true,
+    "maximum_fret_span_metres": 0.115
+  },
+  "offset_baseline": {
+    "voicings": 430,
+    "complete_fingering_correct": 180,
+    "pressed_string_digit_accuracy": 0.7808219178082192,
+    "barre_voicings": 245,
+    "correct_barre_assignments": 138,
+    "same_digit_different_frets": 0
+  },
+  "plover_unlabeled_muted_strokes": 38,
+  "plover_pitch_strokes": 18,
+  "validation": [
+    {
+      "epoch": 1,
+      "voicings": 416,
+      "complete_fingering_correct": 37,
+      "pressed_string_digit_accuracy": 0.4376701143168209,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 70,
+      "same_digit_different_frets": 0,
+      "validation_loss": 1.7321337461471558
+    },
+    {
+      "epoch": 2,
+      "voicings": 416,
+      "complete_fingering_correct": 38,
+      "pressed_string_digit_accuracy": 0.48502994011976047,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 70,
+      "same_digit_different_frets": 0,
+      "validation_loss": 1.6393725872039795
+    },
+    {
+      "epoch": 3,
+      "voicings": 416,
+      "complete_fingering_correct": 38,
+      "pressed_string_digit_accuracy": 0.5329341317365269,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 67,
+      "same_digit_different_frets": 0,
+      "validation_loss": 1.5245299339294434
+    },
+    {
+      "epoch": 4,
+      "voicings": 416,
+      "complete_fingering_correct": 37,
+      "pressed_string_digit_accuracy": 0.5781164942841589,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 94,
+      "same_digit_different_frets": 0,
+      "validation_loss": 1.3659230470657349
+    },
+    {
+      "epoch": 5,
+      "voicings": 416,
+      "complete_fingering_correct": 44,
+      "pressed_string_digit_accuracy": 0.6156777354382145,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 110,
+      "same_digit_different_frets": 0,
+      "validation_loss": 1.2321292161941528
+    },
+    {
+      "epoch": 6,
+      "voicings": 416,
+      "complete_fingering_correct": 75,
+      "pressed_string_digit_accuracy": 0.6603157321720196,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 136,
+      "same_digit_different_frets": 0,
+      "validation_loss": 1.13063645362854
+    },
+    {
+      "epoch": 7,
+      "voicings": 416,
+      "complete_fingering_correct": 76,
+      "pressed_string_digit_accuracy": 0.6663037561241154,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 130,
+      "same_digit_different_frets": 0,
+      "validation_loss": 1.0500473976135254
+    },
+    {
+      "epoch": 8,
+      "voicings": 416,
+      "complete_fingering_correct": 100,
+      "pressed_string_digit_accuracy": 0.7060424605334785,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 145,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.9436992406845093
+    },
+    {
+      "epoch": 9,
+      "voicings": 416,
+      "complete_fingering_correct": 122,
+      "pressed_string_digit_accuracy": 0.7327163854109962,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 158,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.89527827501297
+    },
+    {
+      "epoch": 10,
+      "voicings": 416,
+      "complete_fingering_correct": 131,
+      "pressed_string_digit_accuracy": 0.7441480675013609,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 175,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.8463194966316223
+    },
+    {
+      "epoch": 11,
+      "voicings": 416,
+      "complete_fingering_correct": 139,
+      "pressed_string_digit_accuracy": 0.7468698965704954,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 169,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.8315780162811279
+    },
+    {
+      "epoch": 12,
+      "voicings": 416,
+      "complete_fingering_correct": 145,
+      "pressed_string_digit_accuracy": 0.7642896026129559,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 168,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.7543635964393616
+    },
+    {
+      "epoch": 13,
+      "voicings": 416,
+      "complete_fingering_correct": 180,
+      "pressed_string_digit_accuracy": 0.7985846488840501,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 204,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.7122669219970703
+    },
+    {
+      "epoch": 14,
+      "voicings": 416,
+      "complete_fingering_correct": 165,
+      "pressed_string_digit_accuracy": 0.7827980402830702,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 191,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.7090071439743042
+    },
+    {
+      "epoch": 15,
+      "voicings": 416,
+      "complete_fingering_correct": 180,
+      "pressed_string_digit_accuracy": 0.7953184540010887,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 202,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.6935936212539673
+    },
+    {
+      "epoch": 16,
+      "voicings": 416,
+      "complete_fingering_correct": 171,
+      "pressed_string_digit_accuracy": 0.783886771910724,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 201,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.6820761561393738
+    },
+    {
+      "epoch": 17,
+      "voicings": 416,
+      "complete_fingering_correct": 170,
+      "pressed_string_digit_accuracy": 0.7844311377245509,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 190,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.6688893437385559
+    },
+    {
+      "epoch": 18,
+      "voicings": 416,
+      "complete_fingering_correct": 193,
+      "pressed_string_digit_accuracy": 0.8100163309744148,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 200,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.6466918587684631
+    },
+    {
+      "epoch": 19,
+      "voicings": 416,
+      "complete_fingering_correct": 191,
+      "pressed_string_digit_accuracy": 0.8176374523679912,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 201,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.6071150302886963
+    },
+    {
+      "epoch": 20,
+      "voicings": 416,
+      "complete_fingering_correct": 203,
+      "pressed_string_digit_accuracy": 0.829613500272183,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 199,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5665512681007385
+    },
+    {
+      "epoch": 21,
+      "voicings": 416,
+      "complete_fingering_correct": 184,
+      "pressed_string_digit_accuracy": 0.8116494284158955,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 194,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5961698293685913
+    },
+    {
+      "epoch": 22,
+      "voicings": 416,
+      "complete_fingering_correct": 199,
+      "pressed_string_digit_accuracy": 0.8203592814371258,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 175,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5865753293037415
+    },
+    {
+      "epoch": 23,
+      "voicings": 416,
+      "complete_fingering_correct": 189,
+      "pressed_string_digit_accuracy": 0.8198149156232989,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 201,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5816770195960999
+    },
+    {
+      "epoch": 24,
+      "voicings": 416,
+      "complete_fingering_correct": 195,
+      "pressed_string_digit_accuracy": 0.8274360370168753,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 183,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.556584358215332
+    },
+    {
+      "epoch": 25,
+      "voicings": 416,
+      "complete_fingering_correct": 205,
+      "pressed_string_digit_accuracy": 0.8198149156232989,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 182,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5499849915504456
+    },
+    {
+      "epoch": 26,
+      "voicings": 416,
+      "complete_fingering_correct": 213,
+      "pressed_string_digit_accuracy": 0.8383233532934131,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 200,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5407580733299255
+    },
+    {
+      "epoch": 27,
+      "voicings": 416,
+      "complete_fingering_correct": 211,
+      "pressed_string_digit_accuracy": 0.8323353293413174,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 204,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5554800033569336
+    },
+    {
+      "epoch": 28,
+      "voicings": 416,
+      "complete_fingering_correct": 215,
+      "pressed_string_digit_accuracy": 0.8448557430593359,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 202,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5441803336143494
+    },
+    {
+      "epoch": 29,
+      "voicings": 416,
+      "complete_fingering_correct": 208,
+      "pressed_string_digit_accuracy": 0.8236254763200871,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 188,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5286988019943237
+    },
+    {
+      "epoch": 30,
+      "voicings": 416,
+      "complete_fingering_correct": 198,
+      "pressed_string_digit_accuracy": 0.8209036472509527,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 200,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5553086400032043
+    },
+    {
+      "epoch": 31,
+      "voicings": 416,
+      "complete_fingering_correct": 216,
+      "pressed_string_digit_accuracy": 0.8421339139902014,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 198,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5260996222496033
+    },
+    {
+      "epoch": 32,
+      "voicings": 416,
+      "complete_fingering_correct": 227,
+      "pressed_string_digit_accuracy": 0.8562874251497006,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 191,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.489716112613678
+    },
+    {
+      "epoch": 33,
+      "voicings": 416,
+      "complete_fingering_correct": 215,
+      "pressed_string_digit_accuracy": 0.8502994011976048,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 186,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5066020488739014
+    },
+    {
+      "epoch": 34,
+      "voicings": 416,
+      "complete_fingering_correct": 217,
+      "pressed_string_digit_accuracy": 0.8464888405008165,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 203,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.51985764503479
+    },
+    {
+      "epoch": 35,
+      "voicings": 416,
+      "complete_fingering_correct": 231,
+      "pressed_string_digit_accuracy": 0.8508437670114317,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 190,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.47702884674072266
+    },
+    {
+      "epoch": 36,
+      "voicings": 416,
+      "complete_fingering_correct": 218,
+      "pressed_string_digit_accuracy": 0.8399564507348939,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 193,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4830058813095093
+    },
+    {
+      "epoch": 37,
+      "voicings": 416,
+      "complete_fingering_correct": 232,
+      "pressed_string_digit_accuracy": 0.8568317909635275,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 193,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5159446001052856
+    },
+    {
+      "epoch": 38,
+      "voicings": 416,
+      "complete_fingering_correct": 213,
+      "pressed_string_digit_accuracy": 0.8481219379422972,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 200,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.5021372437477112
+    },
+    {
+      "epoch": 39,
+      "voicings": 416,
+      "complete_fingering_correct": 222,
+      "pressed_string_digit_accuracy": 0.8513881328252586,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 189,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4798986315727234
+    },
+    {
+      "epoch": 40,
+      "voicings": 416,
+      "complete_fingering_correct": 230,
+      "pressed_string_digit_accuracy": 0.8535655960805661,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 197,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4972233772277832
+    },
+    {
+      "epoch": 41,
+      "voicings": 416,
+      "complete_fingering_correct": 217,
+      "pressed_string_digit_accuracy": 0.8448557430593359,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 177,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.47774872183799744
+    },
+    {
+      "epoch": 42,
+      "voicings": 416,
+      "complete_fingering_correct": 224,
+      "pressed_string_digit_accuracy": 0.8459444746869896,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 194,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.48650506138801575
+    },
+    {
+      "epoch": 43,
+      "voicings": 416,
+      "complete_fingering_correct": 214,
+      "pressed_string_digit_accuracy": 0.8399564507348939,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 190,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4702293574810028
+    },
+    {
+      "epoch": 44,
+      "voicings": 416,
+      "complete_fingering_correct": 221,
+      "pressed_string_digit_accuracy": 0.8508437670114317,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 193,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.44533488154411316
+    },
+    {
+      "epoch": 45,
+      "voicings": 416,
+      "complete_fingering_correct": 211,
+      "pressed_string_digit_accuracy": 0.839412084921067,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 186,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.46117904782295227
+    },
+    {
+      "epoch": 46,
+      "voicings": 416,
+      "complete_fingering_correct": 209,
+      "pressed_string_digit_accuracy": 0.8334240609689711,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 191,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.48204848170280457
+    },
+    {
+      "epoch": 47,
+      "voicings": 416,
+      "complete_fingering_correct": 225,
+      "pressed_string_digit_accuracy": 0.8524768644529124,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 201,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.44995182752609253
+    },
+    {
+      "epoch": 48,
+      "voicings": 416,
+      "complete_fingering_correct": 220,
+      "pressed_string_digit_accuracy": 0.8481219379422972,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 196,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4456375241279602
+    },
+    {
+      "epoch": 49,
+      "voicings": 416,
+      "complete_fingering_correct": 223,
+      "pressed_string_digit_accuracy": 0.8464888405008165,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 194,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4320515990257263
+    },
+    {
+      "epoch": 50,
+      "voicings": 416,
+      "complete_fingering_correct": 222,
+      "pressed_string_digit_accuracy": 0.8454001088731627,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 196,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.45528125762939453
+    },
+    {
+      "epoch": 51,
+      "voicings": 416,
+      "complete_fingering_correct": 222,
+      "pressed_string_digit_accuracy": 0.8486663037561241,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 190,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.44059646129608154
+    },
+    {
+      "epoch": 52,
+      "voicings": 416,
+      "complete_fingering_correct": 234,
+      "pressed_string_digit_accuracy": 0.8622754491017964,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 195,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.42938846349716187
+    },
+    {
+      "epoch": 53,
+      "voicings": 416,
+      "complete_fingering_correct": 196,
+      "pressed_string_digit_accuracy": 0.8307022318998367,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 192,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.48652204871177673
+    },
+    {
+      "epoch": 54,
+      "voicings": 416,
+      "complete_fingering_correct": 227,
+      "pressed_string_digit_accuracy": 0.8573761567773543,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 204,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.43994808197021484
+    },
+    {
+      "epoch": 55,
+      "voicings": 416,
+      "complete_fingering_correct": 201,
+      "pressed_string_digit_accuracy": 0.8366902558519325,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 191,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4671039283275604
+    },
+    {
+      "epoch": 56,
+      "voicings": 416,
+      "complete_fingering_correct": 211,
+      "pressed_string_digit_accuracy": 0.8426782798040283,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 186,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.470501571893692
+    },
+    {
+      "epoch": 57,
+      "voicings": 416,
+      "complete_fingering_correct": 209,
+      "pressed_string_digit_accuracy": 0.8377789874795862,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 190,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4665389060974121
+    },
+    {
+      "epoch": 58,
+      "voicings": 416,
+      "complete_fingering_correct": 214,
+      "pressed_string_digit_accuracy": 0.8437670114316821,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 197,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4626098871231079
+    },
+    {
+      "epoch": 59,
+      "voicings": 416,
+      "complete_fingering_correct": 235,
+      "pressed_string_digit_accuracy": 0.8573761567773543,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 200,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4452309012413025
+    },
+    {
+      "epoch": 60,
+      "voicings": 416,
+      "complete_fingering_correct": 222,
+      "pressed_string_digit_accuracy": 0.8557430593358737,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 193,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4279142916202545
+    },
+    {
+      "epoch": 61,
+      "voicings": 416,
+      "complete_fingering_correct": 214,
+      "pressed_string_digit_accuracy": 0.8350571584104518,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 201,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4610879123210907
+    },
+    {
+      "epoch": 62,
+      "voicings": 416,
+      "complete_fingering_correct": 221,
+      "pressed_string_digit_accuracy": 0.8486663037561241,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 192,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4207526445388794
+    },
+    {
+      "epoch": 63,
+      "voicings": 416,
+      "complete_fingering_correct": 221,
+      "pressed_string_digit_accuracy": 0.8508437670114317,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 193,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4497072398662567
+    },
+    {
+      "epoch": 64,
+      "voicings": 416,
+      "complete_fingering_correct": 230,
+      "pressed_string_digit_accuracy": 0.859553620032662,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 196,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4307318925857544
+    },
+    {
+      "epoch": 65,
+      "voicings": 416,
+      "complete_fingering_correct": 222,
+      "pressed_string_digit_accuracy": 0.8584648884050081,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 196,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4362001419067383
+    },
+    {
+      "epoch": 66,
+      "voicings": 416,
+      "complete_fingering_correct": 211,
+      "pressed_string_digit_accuracy": 0.8513881328252586,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 185,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.43691444396972656
+    },
+    {
+      "epoch": 67,
+      "voicings": 416,
+      "complete_fingering_correct": 198,
+      "pressed_string_digit_accuracy": 0.8258029395753946,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 196,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4825039505958557
+    },
+    {
+      "epoch": 68,
+      "voicings": 416,
+      "complete_fingering_correct": 228,
+      "pressed_string_digit_accuracy": 0.8573761567773543,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 198,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4273163080215454
+    },
+    {
+      "epoch": 69,
+      "voicings": 416,
+      "complete_fingering_correct": 209,
+      "pressed_string_digit_accuracy": 0.8383233532934131,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 201,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4634631872177124
+    },
+    {
+      "epoch": 70,
+      "voicings": 416,
+      "complete_fingering_correct": 226,
+      "pressed_string_digit_accuracy": 0.8562874251497006,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 198,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4370928108692169
+    },
+    {
+      "epoch": 71,
+      "voicings": 416,
+      "complete_fingering_correct": 221,
+      "pressed_string_digit_accuracy": 0.8513881328252586,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 186,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.441081166267395
+    },
+    {
+      "epoch": 72,
+      "voicings": 416,
+      "complete_fingering_correct": 230,
+      "pressed_string_digit_accuracy": 0.8502994011976048,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 204,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.43868064880371094
+    },
+    {
+      "epoch": 73,
+      "voicings": 416,
+      "complete_fingering_correct": 248,
+      "pressed_string_digit_accuracy": 0.8715296679368536,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 204,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4168943166732788
+    },
+    {
+      "epoch": 74,
+      "voicings": 416,
+      "complete_fingering_correct": 241,
+      "pressed_string_digit_accuracy": 0.8649972781709309,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 202,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.43508127331733704
+    },
+    {
+      "epoch": 75,
+      "voicings": 416,
+      "complete_fingering_correct": 220,
+      "pressed_string_digit_accuracy": 0.8464888405008165,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 200,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4370619058609009
+    },
+    {
+      "epoch": 76,
+      "voicings": 416,
+      "complete_fingering_correct": 233,
+      "pressed_string_digit_accuracy": 0.8617310832879695,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 197,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4251213073730469
+    },
+    {
+      "epoch": 77,
+      "voicings": 416,
+      "complete_fingering_correct": 232,
+      "pressed_string_digit_accuracy": 0.8649972781709309,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 196,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.4315386414527893
+    },
+    {
+      "epoch": 78,
+      "voicings": 416,
+      "complete_fingering_correct": 231,
+      "pressed_string_digit_accuracy": 0.8579205225911812,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 199,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.43083301186561584
+    },
+    {
+      "epoch": 79,
+      "voicings": 416,
+      "complete_fingering_correct": 225,
+      "pressed_string_digit_accuracy": 0.8508437670114317,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 183,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.43526631593704224
+    },
+    {
+      "epoch": 80,
+      "voicings": 416,
+      "complete_fingering_correct": 221,
+      "pressed_string_digit_accuracy": 0.8519324986390855,
+      "barre_voicings": 242,
+      "correct_barre_assignments": 203,
+      "same_digit_different_frets": 0,
+      "validation_loss": 0.46883419156074524
+    }
+  ]
+}
