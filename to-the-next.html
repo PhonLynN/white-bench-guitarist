@@ -91,8 +91,8 @@
     <h3>Pickup to output jack</h3>
     <p>The reference instrument estimates induced voltage from changing magnetic flux over each pickup’s sensing region. Its modern Telecaster-style circuit combines two coil sources through a bridge, parallel or neck selector. Both pickups share the load in the parallel position. The volume wiper drives the jack, cable capacitance and receiving input impedance. The tone pot and capacitor load the selector bus. The wiring topology and nominal values provide a starting point for measurements of pickup geometry, coil behavior and the complete DI signal path. <a href="VirtualGuitar/include/vg/Pickup.hpp">Magnetic pickup</a> · <a href="VirtualGuitar/include/vg/Telecaster.hpp">Telecaster circuit</a></p>
 
-    <h3>Plugin and execution</h3>
-    <p>The root JUCE project builds a standalone instrument and a VST3. Its current audio path uses the existing real-time waveguide engine with Strat-style pickup and selector processing. It handles host MIDI and exposes editable parameters and fretboard indicators. The reference solver, Python translator and its weights live under <code>VirtualGuitar/</code>. The intended integration prepares motion away from the audio callback and supplies the renderer with timestamped actions. Native inference, transport integration and a real-time implementation checked against the reference solver are still open. <a href="Source/Plugin.cpp">Plugin integration</a> · <a href="Source/Engine.h">Current real-time engine</a> · <a href="VirtualGuitar/CMakeLists.txt">Reference project</a></p>
+    <h3>VST3 execution</h3>
+    <p>The reference solver, performance translator and its weights currently run offline. The planned VST3 will prepare motion away from the audio callback and supply the renderer with timestamped actions. Native inference, host transport integration and a real-time renderer checked against the reference solver are still open. <a href="VirtualGuitar/CMakeLists.txt">Reference project</a></p>
   </section>
 
   <section id="training">
@@ -112,7 +112,7 @@
           <tr><th scope="row">Playable gestures</th><td>Lab demonstrations of picking, strumming in both directions, left-hand cut strums, palm damping, barre fretting, hammer-ons, pull-offs, slides, bends, fingerpicking, tapping with either hand, and harmonic contact.</td><td>Continuous transitions between gestures and verified coverage through the translator. Several demonstrations use authored lab motions.</td></tr>
           <tr><th scope="row">Left-hand planning</th><td>Static finger and barre assignments and string choices for pitched material. The cut model can propose multiple simultaneous pad contacts.</td><td>Learn when to retain fingers, let notes ring or change shape. Joint timing and pressure across fast passages, bends and mixed techniques still need supervision.</td></tr>
           <tr><th scope="row">Timing and pick motion</th><td>Learned per-note attack timing and directed within-sweep string order. Cut proposals coordinate sweep depth, angle and duration with left-hand release.</td><td>Phrase-level groove, natural repeat variation and reliable mapping from musical accents to perceived attack. Median simulated attack energy was nearly identical for upstrokes and downstrokes in the latest cut test.</td></tr>
-          <tr><th scope="row">VST3 and controls</th><td>Separate JUCE plugin and standalone targets with the current real-time engine.</td><td>Native AI-to-hand-to-audio integration, automation of the new controls and compatibility and performance tests in a host.</td></tr>
+          <tr><th scope="row">VST3 and controls</th><td>Draft performance controls and a reference renderer for offline verification.</td><td>Native AI-to-hand-to-audio integration, parameter automation and host compatibility and performance tests.</td></tr>
         </tbody>
       </table>
     </div>
@@ -133,7 +133,7 @@
       </table>
     </div>
     <p>The paired test isolates the effect of the left-hand pads. Two downstrokes still showed brief fret support in the attack. The energy figures describe simulated string motion. Perceptual deadness, pick texture and the complete transition from a ringing chord to a cut and back still need a continuous render and listening comparison. <a href="VirtualGuitar/training/models/fit-09-sweep-contacts/training-audit.json">Full simulation audit</a> · <a href="VirtualGuitar/training/models/fit-09-sweep-contacts/performance.pt">Checkpoint</a></p>
-    <p>Physical verification traces the chain from gesture and contact load through string energy, pickup voltage and the loaded jack. Matched DI recordings should compare fixed-gain dynamics and level-matched attack character. Listening should judge the individual string attacks, low-frequency impact, pitch residue and the feel of the phrase. Numerical checks diagnose where those differences begin. <a href="VirtualGuitar/tests/StringTests.cpp">Reference tests</a> · <a href="Tests/EngineProbe.cpp">Real-time engine probes</a></p>
+    <p>Physical verification traces the chain from gesture and contact load through string energy, pickup voltage and the loaded jack. Matched DI recordings should compare fixed-gain dynamics and level-matched attack character. Listening should judge the individual string attacks, low-frequency impact, pitch residue and the feel of the phrase. Numerical checks diagnose where those differences begin. <a href="VirtualGuitar/tests/StringTests.cpp">Reference tests</a></p>
   </section>
 
   <section id="next">
@@ -149,12 +149,12 @@
   <section id="project-files">
     <h2>Project files</h2>
     <dl>
-      <dt><a href="Source/">Source/</a> and <a href="Tests/">Tests/</a></dt><dd>JUCE plugin, editor, real-time engine and instrumentation.</dd>
-      <dt><a href="VirtualGuitar/include/vg/">VirtualGuitar/include/vg/</a> and <a href="VirtualGuitar/src/">src/</a></dt><dd>Hand, gesture, instrument and electrical model interfaces and implementation.</dd>
+      <dt><a href="VirtualGuitar/include/vg/">VirtualGuitar/include/vg/</a> and <a href="VirtualGuitar/src/">VirtualGuitar/src/</a></dt><dd>Hand, gesture, instrument and electrical model interfaces and implementation.</dd>
       <dt><a href="VirtualGuitar/lab/">VirtualGuitar/lab/</a></dt><dd>Offline physical experiments with WAV and contact-trace output.</dd>
+      <dt><a href="VirtualGuitar/tests/">VirtualGuitar/tests/</a></dt><dd>Reference tests for the physical model.</dd>
       <dt><a href="VirtualGuitar/training/">VirtualGuitar/training/</a></dt><dd>Training, simulation sampling, evaluation and versioned checkpoints.</dd>
     </dl>
-    <p>Build and test the reference engine from the repository root with a C++20 toolchain. The root JUCE application has its own CMake build.</p>
+    <p>Build and test the reference engine from the repository root with a C++20 toolchain.</p>
     <pre><code>cmake -S VirtualGuitar -B VirtualGuitar/build
 cmake --build VirtualGuitar/build --config Release
 ctest --test-dir VirtualGuitar/build -C Release --output-on-failure</code></pre>
